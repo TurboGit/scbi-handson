@@ -1,0 +1,25 @@
+plugin: h-handson-app
+
+vcs:
+  proxy: default
+  options: none
+  protocol: git
+  url: https://github.com/TurboGit/scbi-handson-app.git
+
+depends:
+  - h-handson-lib
+
+config: cmake -DCMAKE_INSTALL_PREFIX=$PREFIX ../src
+
+build: make
+
+install: make install
+
+tests: |-
+  V = output $PREFIX/bin/greeter
+  if $V == "hey hello goodbye":
+      echo OK
+  else:
+      echo NOK - expected \"hey hello goodbye\", found \"$V\"
+
+prefix: NONE

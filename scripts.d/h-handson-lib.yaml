@@ -1,0 +1,18 @@
+plugin: h-handson-lib
+
+vcs:
+  proxy: default
+  options: none
+  protocol: git
+  url: https://github.com/TurboGit/scbi-handson-lib.git
+
+env:
+  - add-to-var CMAKE_PREFIX_PATH $PREFIX/lib/cmake
+
+config: cmake -DCMAKE_INSTALL_PREFIX=$PREFIX ../src
+
+build: make
+
+install: make install
+
+prefix: NONE
